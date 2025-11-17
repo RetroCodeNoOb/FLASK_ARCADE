@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Four</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <p><a href="{{ url_for('index') }}">⬅️ Back to Arcade Lobby</a></p>
+    <h1>⚫ Connect Four ⚫</h1>
+    
+    <h2 id="game-status">{{ game_data.message }}</h2>
+
+    <div class="board">
+        
+        <div class="drop-zone">
+            {% for col in range(7) %}
+            <form method="POST" action="{{ url_for('connect4_move') }}" style="display: inline-block;">
+                <button type="submit" name="column" value="{{ col }}" class="drop-button" 
+                        {% if game_data.game_over %}disabled{% endif %}>
+                    Drop
+                </button>
+            </form>
+            {% endfor %}
+        </div>
+        
+        {% for row in game_data.board %}
+        <div class="board-row">
+            {% for cell in row %}
+            <div class="cell piece-{{ cell }}">
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+    </div>
+
+    <p><a href="{{ url_for('connect4_reset') }}">Start New Connect Four Game</a></p>
+</body>
+</html>

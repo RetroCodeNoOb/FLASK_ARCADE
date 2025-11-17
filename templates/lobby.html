@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Mini-Game Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="weather-widget" class="weather-widget">
+        <div class="weather-icon-temp">
+            <span class="weather-icon">{{ weather_data.icon | default('🌡️') }}</span>
+            <span class="weather-temp">{{ weather_data.temp | default('--') }}</span>
+        </div>
+        <div class="weather-details">
+            <p class="location-text">Location: <strong>{{ weather_data.location | default('N/A') }}</strong></p>
+        </div>
+    </div>
+    <header>
+        <h1>🎮 Welcome to the Mini-Game Arcade! 🕹️</h1>
+    </header>
+    
+    <main>
+        <p>Select a game to begin playing:</p>
+
+        <div class="game-selection">
+            <a href="{{ url_for('rps_game') }}" class="game-link rps-link">
+                <h2>✊ Rock Paper Scissors</h2>
+                <p>Challenge the computer to a classic!</p>
+            </a>
+            <a href="{{ url_for('connect4_game') }}" class="game-link c4-link">
+                <h2>⚫ Connect Four</h2>
+                <p>First to get four pieces in a row!</p>
+            </a>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Flask Arcade</p>
+    </footer>
+</body>
+</html>

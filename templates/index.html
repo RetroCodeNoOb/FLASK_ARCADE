@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock, Paper, Scissors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <p class="back-link"><a href="{{ url_for('index') }}">⬅️ Back to Arcade Lobby</a></p>
+    
+    <h1>Rock, Paper, Scissors ✂️</h1>
+    
+    <div class="score-card">
+        <h2 id="score-display">
+            Your Score: {{ game_data.player }} | Computer Score: {{ game_data.computer }}
+        </h2>
+        <p class="result-message">{{ game_data.result }}</p>
+    </div>
+
+    <div class="choice-buttons">
+        
+        <form method="POST" action="{{ url_for('play') }}">
+            <input type="hidden" name="choice" value="Rock">
+            <button type="submit" class="choice-btn rock">✊ Rock</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('play') }}">
+            <input type="hidden" name="choice" value="Paper">
+            <button type="submit" class="choice-btn paper">✋ Paper</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('play') }}">
+            <input type="hidden" name="choice" value="Scissors">
+            <button type="submit" class="choice-btn scissors">✂️ Scissors</button>
+        </form>
+        
+    </div>
+
+    <p class="reset-link-container"><a href="{{ url_for('reset') }}" class="reset-link">Start New Game (Reset Scores)</a></p>
+</body>
+</html>
